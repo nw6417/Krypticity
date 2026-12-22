@@ -1,0 +1,280 @@
+<!DOCTYPE html> <!-- sigh... this is gonna take a while bro -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krypticity | Security Operations</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='krypticity.png') }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="{{ url_for('static', filename='vendor/chart.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='vendor/lucide.min.js') }}"></script>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <img class="brand-logo" src="{{ url_for('static', filename='krypticity.png') }}" alt="Krypticity">
+            <h2>Krypti<span>city</span></h2>
+        </div>
+<!-- resorted to using chatbot for assistance. -->
+        <p class="brand-subtitle">SECURITY OPERATIONS</p>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav>
+            <a href="#overview">
+                <i data-lucide="layout-dashboard"></i>
+                Overview
+            </a>
+
+            <a href="#analytics">
+                <i data-lucide="chart-no-axes-combined"></i>
+                Analytics
+            </a>
+
+            <a href="#alerts">
+                <i data-lucide="shield-alert"></i>
+                Threat Alerts
+            </a>
+
+            <a href="#events">
+                <i data-lucide="list"></i>
+                Event Logs
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <select id="monitor-mode">
+                    <option value="simulation">Simulation Mode</option>
+                    <option value="real">Real Monitoring</option>
+                    <option value="lab">Test Lab</option>
+                </select>
+            </div>
+
+            <p>Krypticity V2.0</p>
+        </div>
+    </aside>
+
+    <main>
+        <header id="overview">
+            <div>
+                <p class="eyebrow">SECURITY OPERATIONS CENTER</p>
+                <h1>Security Overview</h1>
+                <p class="subtitle" id="mode-description">
+                    Monitor and analyze simulated authentication activity.
+                </p>
+            </div>
+
+            <div class="actions">
+                <button id="export" class="secondary">
+                    <i data-lucide="download"></i>
+                    Export
+                </button>
+
+                <button id="reset" class="secondary">
+                    <i data-lucide="rotate-ccw"></i>
+                    Reset
+                </button>
+
+                <button id="generate">
+                    <i data-lucide="plus"></i>
+                    Generate Events
+                </button>
+            </div>
+        </header>
+
+        <div class="live-toolbar">
+            <div>
+                <span id="live-indicator" class="live-indicator"></span>
+                <span id="live-status">Automatic simulation paused</span>
+            </div>
+
+            <button id="live-toggle" class="secondary">
+                Start Live Simulation
+            </button>
+        </div>
+
+        <p id="message" role="status"></p>
+        <section class="panel" id="test-lab" hidden>
+    <div class="panel-heading">
+        <div>
+            <h2>Authentication Test Lab</h2>
+            <p class="subtitle">
+                Test threat detection in an isolated environment.
+            </p>
+        </div>
+        <i data-lucide="flask-conical"></i>
+    </div>
+
+    <div class="lab-controls">
+        <button id="lab-success">Successful Login</button>
+        <button id="lab-failed">Failed Login</button>
+        <button id="lab-reset" class="secondary">Reset Lab</button>
+    </div>
+
+    <p class="subtitle">
+        All test events are fictional and isolated from Windows accounts.
+    </p>
+</section>
+
+        <section class="stats">
+            <article class="stat tilt blue-card">
+                <div class="stat-header">
+                    <p>Total Events</p>
+                    <i data-lucide="activity"></i>
+                </div>
+                <h2 id="total">0</h2>
+                <span class="stat-caption">Authentication records</span>
+            </article>
+
+            <article class="stat tilt green-card">
+                <div class="stat-header">
+                    <p>Successful Logins</p>
+                    <i data-lucide="shield-check"></i>
+                </div>
+                <h2 id="successful">0</h2>
+                <span class="stat-caption">Successful authentication</span>
+            </article>
+
+            <article class="stat tilt red-card">
+                <div class="stat-header">
+                    <p>Failed Logins</p>
+                    <i data-lucide="shield-x"></i>
+                </div>
+                <h2 id="failed">0</h2>
+                <span class="stat-caption">Rejected authentication</span>
+            </article>
+
+            <article class="stat tilt orange-card">
+                <div class="stat-header">
+                    <p>Threat Alerts</p>
+                    <i data-lucide="triangle-alert"></i>
+                </div>
+                <h2 id="alert-count">0</h2>
+                <span class="stat-caption">Detected anomalies</span>
+            </article>
+        </section>
+
+        <section id="analytics" class="analytics-grid">
+
+            <article class="panel chart-panel tilt">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Authentication Activity</h2>
+                        <p class="subtitle">Authentication activity — last 30 minutes</p>
+                    </div>
+                    <i data-lucide="activity"></i>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="activityChart"></canvas>
+                </div>
+            </article>
+
+            <article class="panel chart-panel tilt">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Login Distribution</h2>
+                        <p class="subtitle">Authentication success rate</p>
+                    </div>
+                </div>
+
+                <div class="donut-container">
+                    <canvas id="distributionChart"></canvas>
+
+                    <div class="donut-center">
+                        <strong id="success-rate">0%</strong>
+                        <span>Success Rate</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="panel chart-panel tilt">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Threat Severity</h2>
+                        <p class="subtitle">Current alert classification</p>
+                    </div>
+                    <i data-lucide="shield-alert"></i>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="severityChart"></canvas>
+                </div>
+            </article>
+
+            <article class="panel chart-panel tilt">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Failed Logins by IP</h2>
+                        <p class="subtitle">Simulated source addresses</p>
+                    </div>
+                    <i data-lucide="network"></i>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="ipChart"></canvas>
+                </div>
+            </article>
+        </section>
+
+        <section class="panel" id="alerts">
+            <div class="panel-heading">
+                <div>
+                    <h2>Threat Detection</h2>
+                    <p class="subtitle">
+                        Rule-based authentication anomalies
+                    </p>
+                </div>
+
+                <i data-lucide="radar"></i>
+            </div>
+
+            <div id="alert-list"></div>
+        </section>
+
+        <section class="panel" id="events">
+            <div class="panel-heading">
+                <div>
+                    <h2>Authentication Events</h2>
+                    <p class="subtitle">Recorded simulation activity</p>
+                </div>
+
+                <span id="record-count">0 records</span>
+            </div>
+
+            <input
+                id="search"
+                placeholder="Search username, IP address or status..."
+                aria-label="Search events"
+            >
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Username</th>
+                            <th>IP Address</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="event-table"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            Krypticity V2.0 — Defensive cybersecurity simulation.
+            All authentication events are synthetic.
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
