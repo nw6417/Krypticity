@@ -51,9 +51,9 @@ You can reproduce an alert without entering a password or accessing the Windows 
 
 | Peak failures per IP in five minutes | Result |
 | --- | --- |
-| 0–4 | No alert |
-| 5–9 | Medium |
-| 10 or more | High |
+| 0 - 4 | No alert |
+| 5 - 9 | Medium |
+| 10+ | High |
 
 The detector skips failures with a missing or unknown IP. It checks the full set of loaded records, while the activity chart shows the last 30 minutes. An alert can therefore describe an earlier burst. Review the timestamps and accounts before drawing conclusions.
 
