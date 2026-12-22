@@ -10,6 +10,10 @@ Krypticity is a Windows desktop app that helps you investigate repeated sign-in 
 
 [Run from source](#run-from-source) · [Try the demo](#try-the-demo) · [How detection works](#how-detection-works) · [Releases](https://github.com/nw6417/Krypticity/releases)
 
+## Application Preview
+
+![Krypticity Security Dashboard](dashboard.png)
+
 ## Choose a mode
 
 | Mode | What you can do | Where the events come from |
